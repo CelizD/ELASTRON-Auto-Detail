@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELASTRON Auto Detail — Tijuana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#060606; --surface:#0e0e0e; --card:#111; --border:#1e1e1e;
+  --border2:#2a2a2a; --white:#fff; --off:#e0e0e0; --silver:#aaa;
+  --dim:#555; --dimmer:#333; --accent:#888; --accent-light:#aaa;
+  --fd:'Rajdhani',sans-serif; --fb:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--off);font-family:var(--fb);font-size:15px;line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(6,6,6,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-badge{width:36px;height:36px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.nav-badge svg{width:20px;height:20px;}
+.nav-brand{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--white);letter-spacing:3px;}
+.nav-sub{font-size:10px;color:var(--dim);letter-spacing:2px;display:block;margin-top:-2px;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:1px;transition:color .2s;cursor:pointer;}
+.nav-links a:hover{color:var(--white);}
+.nav-wa{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:8px 16px;color:var(--silver)!important;text-decoration:none;font-size:12px;font-weight:500;transition:all .2s;}
+.nav-wa:hover{border-color:var(--accent);color:var(--white)!important;}
+.tracker-btn { color: #facc15 !important; border: 1px solid #facc15; padding: 4px 12px; border-radius: 20px; }
+.tracker-btn:hover { background: rgba(250,204,21,0.1); }
+.menu-toggle { display: none; font-size: 24px; color: var(--white); cursor: pointer; user-select: none; }
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 40px 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(136,136,136,.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(136,136,136,.04) 0%,transparent 50%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);border-radius:20px;padding:6px 16px;font-size:11px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px;}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
+.hero h1{font-family:var(--fd);font-size:clamp(52px,10vw,100px);font-weight:700;color:var(--white);letter-spacing:6px;line-height:1;margin-bottom:8px;}
+.hero h2{font-family:var(--fd);font-size:clamp(18px,3vw,28px);font-weight:400;color:var(--accent);letter-spacing:8px;margin-bottom:24px;}
+.hero p{max-width:480px;color:var(--dim);font-size:15px;line-height:1.8;margin-bottom:48px;}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center; position: relative; z-index: 2;}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:#000;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:1px;transition:all .2s;border:none;cursor:pointer;font-family:var(--fb);}
+.btn-primary:hover{background:var(--off);transform:translateY(-1px);}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--silver);padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:500;font-size:13px;letter-spacing:1px;border:1px solid var(--border2);transition:all .2s;cursor:pointer;font-family:var(--fb);}
+.btn-secondary:hover{border-color:var(--accent);color:var(--white);}
+.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:48px;border-top:1px solid var(--border); position: relative; z-index: 2;}
+.stat-num{font-family:var(--fd);font-size:36px;font-weight:700;color:var(--white);}
+.stat-label{font-size:11px;color:var(--dim);letter-spacing:1px;}
+
+/* SECTIONS */
+section{padding:100px 40px;max-width:1000px;margin:0 auto;}
+.section-label{font-size:11px;letter-spacing:4px;color:var(--dim);text-transform:uppercase;margin-bottom:12px;display:block;}
+.section-title{font-family:var(--fd);font-size:clamp(32px,5vw,48px);font-weight:700;color:var(--white);letter-spacing:2px;margin-bottom:48px;}
+.divider{height:1px;background:var(--border);max-width:1000px;margin:0 auto;}
+.full-divider{height:1px;background:var(--border);}
+
+/* CÓMO FUNCIONA */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;}
+.how-line{position:absolute;top:40px;left:20%;right:20%;height:1px;background:var(--border);z-index:0;}
+.how-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 24px;text-align:center;position:relative;z-index:1;margin:0 8px;}
+.how-card.active{border-color:var(--accent);}
+.how-num{width:56px;height:56px;border-radius:50%;background:var(--surface);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:var(--fd);font-size:24px;font-weight:700;color:var(--accent);}
+
+/* PLANS & CALCULATOR */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.plan-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 24px;position:relative;transition:border-color .3s,transform .3s;}
+.plan-card:hover{border-color:var(--border2);transform:translateY(-4px);}
+.plan-card.featured{border-color:var(--accent);}
+.plan-card.featured::before{content:'MÁS POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-size:9px;font-weight:700;letter-spacing:2px;padding:3px 14px;border-radius:20px;white-space:nowrap;}
+.plan-level{font-size:10px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;}
+.plan-name{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:4px;}
+.plan-desc{font-size:12px;color:var(--dim);margin-bottom:24px;}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.price-sym{font-size:18px;color:var(--dim);}
+.price-num{font-family:var(--fd);font-size:48px;font-weight:700;color:var(--white);line-height:1;}
+.price-unit{font-size:11px;color:var(--dim);}
+.plan-time{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--accent);background:rgba(136,136,136,.08);border:1px solid rgba(136,136,136,.15);border-radius:20px;padding:3px 10px;margin-bottom:20px;}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.plan-features li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--silver);line-height:1.4;}
+.feat-check{width:16px;height:16px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.featured .feat-check{border-color:var(--accent);}
+.feat-dot{width:6px;height:6px;border-radius:50%;background:var(--dim);}
+.featured .feat-dot{background:var(--accent);}
+.plan-btn{display:block;width:100%;padding:13px;border-radius:8px;text-align:center;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .2s;cursor:pointer;font-family:var(--fb);border:none;}
+.plan-btn-outline{background:transparent;color:var(--dim);border:1px solid var(--border2);}
+.plan-btn-outline:hover{border-color:var(--accent);color:var(--white);}
+.plan-btn-filled{background:var(--accent);color:#000;}
+.plan-btn-filled:hover{background:var(--accent-light);}
+
+/* PHOTO UPLOAD IA */
+.photo-ia-box { background: rgba(136,136,136,0.05); border: 1px dashed var(--accent); border-radius: 12px; padding: 20px; text-align: center; margin-top: 16px; cursor: pointer; transition: background 0.3s; }
+.photo-ia-box:hover { background: rgba(136,136,136,0.1); }
+#photo-ia-result { margin-top: 12px; font-size: 13px; color: #4ade80; font-weight: 600; display: none; }
+
+/* VEHICLES */
+.vehicles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.vehicle-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;transition:border-color .2s;}
+.vehicle-card.mid{border-color:var(--accent);}
+.vehicle-icon{font-size:36px;margin-bottom:12px;}
+.vehicle-name{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.vehicle-sub{font-size:12px;color:var(--dim);}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;display:flex;gap:16px;align-items:flex-start;transition:border-color .2s;}
+.why-card:hover{border-color:var(--border2);}
+.why-icon{font-size:28px;flex-shrink:0;}
+.why-title{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:6px;}
+.why-text{font-size:13px;color:var(--dim);line-height:1.6;}
+
+/* PROMO */
+.promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.promo-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;position:relative;overflow:hidden;}
+.promo-card::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;background:rgba(136,136,136,.05);border-radius:50%;transform:translate(30%,-30%);}
+.promo-badge{display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;background:rgba(136,136,136,.1);border:1px solid var(--border2);color:var(--accent);padding:3px 10px;border-radius:20px;margin-bottom:12px;}
+.promo-title{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:8px;}
+.promo-desc{font-size:13px;color:var(--dim);line-height:1.6;}
+.promo-highlight{font-family:var(--fd);font-size:32px;font-weight:700;color:var(--accent);margin-top:12px;}
+
+/* GALLERY SLIDER */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:16px;}
+.gallery-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--dimmer);font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+.ba-card { position: relative; overflow: hidden; aspect-ratio: 4/3; border-radius: 12px; border: 1px solid var(--border); background: var(--card); }
+.ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba-before { z-index: 2; border-right: 2px solid #fff; pointer-events: none; }
+.ba-after { z-index: 1; pointer-events: none; }
+.ba-slider { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; }
+.ba-label-before { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; z-index: 2; font-weight: bold; pointer-events: none; letter-spacing: 1px; }
+.ba-label-after { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; z-index: 1; font-weight: bold; pointer-events: none; letter-spacing: 1px; }
+
+/* STATS COUNTER */
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.counter-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;}
+.counter-num{font-family:var(--fd);font-size:48px;font-weight:700;color:var(--white);line-height:1;}
+.counter-label{font-size:12px;color:var(--dim);margin-top:4px;}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;}
+.testi-stars{color:var(--accent);font-size:14px;margin-bottom:12px;letter-spacing:2px;}
+.testi-text{font-size:13px;color:var(--silver);line-height:1.7;margin-bottom:16px;font-style:italic;}
+.testi-author{font-size:12px;color:var(--dim);}
+.testi-author strong{color:var(--silver);display:block;}
+
+/* SCHEDULE */
+.schedule-grid{display:grid;gap:12px;}
+.schedule-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 28px;}
+.schedule-day{font-size:14px;color:var(--silver);text-align:left;}
+.schedule-hours{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--white);text-align:center;}
+.schedule-badge-wrap{text-align:right;}
+.schedule-badge{font-size:10px;letter-spacing:2px;text-transform:uppercase;background:transparent;border:1px solid var(--border2);color:var(--dim);padding:6px 14px;border-radius:20px;display:inline-block;}
+
+/* INFO & ZONA */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;}
+.info-card h3{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--white);letter-spacing:2px;margin-bottom:20px;text-transform:uppercase;}
+.info-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.info-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.info-text{font-size:13px;color:var(--silver);line-height:1.5;}
+.info-text strong{color:var(--white);display:block;font-size:12px;margin-bottom:2px;}
+.zona-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:24px;}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:8px;}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:none;border:none;color:var(--silver);font-size:14px;font-family:var(--fb);text-align:left;cursor:pointer;transition:color .2s;}
+.faq-q:hover{color:var(--white);}
+.faq-arrow{font-size:18px;color:var(--dim);transition:transform .3s;flex-shrink:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px;}
+.faq-a p{font-size:13px;color:var(--dim);line-height:1.7;padding-bottom:16px;}
+.faq-item.open .faq-arrow{transform:rotate(45deg);}
+.faq-item.open .faq-a{max-height:200px;}
+
+/* SOCIAL */
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.social-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;text-decoration:none;transition:border-color .2s,transform .2s;display:block;}
+.social-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.social-icon{font-size:32px;margin-bottom:8px;}
+.social-name{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:4px;}
+.social-handle{font-size:12px;color:var(--dim);}
+
+/* BLOG TIPS */
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.blog-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: transform 0.3s; }
+.blog-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.blog-tag { font-size: 10px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+.blog-title { font-family: var(--fd); font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+.blog-desc { font-size: 13px; color: var(--dim); line-height: 1.6; }
+
+/* TERMS */
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.terms-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;}
+.terms-card h3{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--white);letter-spacing:2px;margin-bottom:16px;text-transform:uppercase;}
+.terms-card p{font-size:12px;color:var(--dim);line-height:1.8;margin-bottom:8px;}
+
+/* BOOKING */
+#agendar{max-width:100%;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:100px 40px;}
+.booking-inner{max-width:700px;margin:0 auto;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:12px 16px;color:var(--white);font-family:var(--fb);font-size:14px;outline:none;transition:border-color .2s;width:100%;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);}
+.form-group select option{background:#111;}
+.form-full{grid-column:1/-1;}
+.btn-submit{width:100%;padding:16px;background:var(--white);color:#000;border:none;border-radius:8px;font-family:var(--fd);font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-submit:hover{background:var(--off);transform:translateY(-1px);}
+.btn-submit:disabled{background:var(--dim); cursor:not-allowed; transform:none;}
+
+.booking-timer { font-size: 13px; color: #facc15; margin-top: 6px; display: none; align-items: center; gap: 6px; }
+.booking-timer.active { display: flex; }
+.booking-timer span.time { font-family: var(--fd); font-weight: 700; font-size: 16px; }
+
+/* MODAL SUCCESS (SVG VERDE Y LIMPIO PARA EVITAR BUGS DE CELULAR) */
+.success-msg{display:none;text-align:center;padding:40px;background:var(--card);border:1px solid var(--accent);border-radius:12px;}
+.success-msg h3{font-family:var(--fd);font-size:28px;color:var(--white);letter-spacing:2px;margin-bottom:8px;}
+.success-msg p{color:var(--dim);font-size:14px;}
+
+/* TRACKER MODAL */
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); z-index:1000; display:none; justify-content:center; align-items:center; }
+.modal-content { background: var(--card); border: 1px solid var(--border2); border-radius: 16px; padding: 40px; width: 90%; max-width: 500px; position: relative; }
+.modal-close { position: absolute; top: 16px; right: 20px; font-size: 24px; color: var(--dim); cursor: pointer; background:none; border:none; }
+.modal-close:hover { color: var(--white); }
+.tracker-status-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 20px; display: none; }
+.loyalty-box { background: rgba(136,136,136,0.1); border: 1px dashed var(--accent); border-radius: 12px; padding: 16px; margin-top: 16px; text-align: center; }
+
+/* CHAT BOT IA */
+.chat-bot-btn { position: fixed; bottom: 28px; left: 28px; width: 56px; height: 56px; border-radius: 50%; background: var(--white); color: #000; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.4); z-index: 200; transition: transform .2s; }
+.chat-bot-btn:hover { transform: scale(1.08); }
+.chat-window { position: fixed; bottom: 100px; left: 28px; width: 320px; height: 400px; background: var(--card); border: 1px solid var(--border2); border-radius: 16px; z-index: 200; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.chat-header { background: var(--surface); padding: 16px; font-family: var(--fd); font-weight: 700; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+.msg-bot { background: rgba(136,136,136,0.1); padding: 10px 14px; border-radius: 12px 12px 12px 0; align-self: flex-start; max-width: 85%; }
+.msg-user { background: var(--accent); color: #000; padding: 10px 14px; border-radius: 12px 12px 0 12px; align-self: flex-end; max-width: 85%; }
+.chat-input-area { display: flex; padding: 12px; border-top: 1px solid var(--border); background: var(--surface); }
+.chat-input-area input { flex: 1; background: transparent; border: none; color: var(--white); outline: none; font-family: var(--fb); }
+.chat-input-area button { background: transparent; border: none; color: var(--accent); font-weight: bold; cursor: pointer; padding: 0 10px; }
+
+/* ADMIN PANEL */
+#admin-panel { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.95); z-index: 10000; overflow-y: auto; padding: 40px; }
+.admin-dashboard { background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 24px; margin-bottom: 24px; display: flex; gap: 40px; }
+.admin-stat { font-family: var(--fd); font-size: 32px; font-weight: 700; color: #4ade80; }
+.admin-card { background: var(--card); border: 1px solid var(--border2); border-radius: 12px; padding: 20px; margin-bottom: 16px;}
+.admin-actions { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--border); padding-top: 16px; flex-wrap: wrap; }
+.admin-btn { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; }
+
+/* PRINT RECEIPT CSS */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { position: absolute; left: 0; top: 0; width: 100%; background: white !important; color: black !important; padding: 40px; font-family: sans-serif; }
+  #print-area h2 { color: black !important; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+}
+
+/* OTHERS */
+.toast{position:fixed;bottom:100px;right:28px;z-index:3000;background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:14px 20px;font-size:13px;color:var(--white);transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:200;width:56px;height:56px;border-radius:50%;background:#888;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.4);transition:transform .2s;}
+.wa-float:hover{transform:scale(1.08);}
+
+/* PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:999;width:0%;transition:width .1s;}
+
+/* THEME TOGGLE */
+.theme-toggle{position:fixed;bottom:100px;right:28px;z-index:200;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,.4);}
+.theme-toggle:hover{border-color:var(--accent);}
+body.light{--bg:#f4f4f4;--surface:#e8e8e8;--card:#fff;--border:#ddd;--border2:#bbb;--white:#111;--off:#222;--silver:#444;--dim:#888;--dimmer:#aaa;--accent:#555;--accent-light:#777;}
+
+/* URGENCY */
+.urgency-banner{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px;}
+.urgency-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.countdown{display:flex;gap:10px;}
+.countdown-unit{text-align:center;background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;min-width:52px;}
+.countdown-num{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--white);line-height:1;}
+.countdown-label{font-size:9px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;}
+/* BRANDS */
+.brands-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;}
+.brand-pill{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 20px;display:flex;align-items:center;gap:10px;transition:border-color .2s;}
+.brand-pill:hover{border-color:var(--border2);}
+.brand-icon{font-size:20px;}
+.brand-name{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--silver);letter-spacing:1px;}
+.brand-sub{font-size:10px;color:var(--dim);}
+/* AVAILABILITY */
+.avail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.avail-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+.avail-day{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.avail-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid;}
+.avail-open{color:#4ade80;border-color:#166534;background:rgba(74,222,128,.08);}
+.avail-limited{color:#facc15;border-color:#713f12;background:rgba(250,204,21,.08);}
+.avail-full{color:var(--dim);border-color:var(--border2);}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  nav{padding:14px 20px;}
+  .nav-links{display:none; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:rgba(6,6,6,0.98); padding:20px; border-bottom:1px solid var(--border);}
+  .nav-links.active {display:flex;}
+  .menu-toggle {display:block;}
+  section{padding:60px 20px;}
+  .plans-grid,.why-grid,.promo-grid,.gallery-grid,.counter-grid,.testi-grid,.info-grid,.vehicles-grid,.social-grid,.blog-grid,.terms-grid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:1fr; gap:16px;}
+  .how-line{display:none;}
+  .form-grid{grid-template-columns:1fr;}
+  .schedule-row{grid-template-columns:1fr; gap:12px; text-align:center; padding:20px;}
+  .schedule-day, .schedule-badge-wrap{text-align:center;}
+  .admin-dashboard { flex-direction: column; gap: 16px; }
+  footer{flex-direction:column;gap:16px;text-align:center;}
+  .footer-right{text-align:center;}
+  #agendar{padding:60px 20px;}
+  /* SEPARAR BOTONES EN MOVIL */
+  .chat-bot-btn { bottom: 100px; left: 20px; }
+  .wa-float { bottom: 20px; right: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress-bar"></div>
+
+<!-- PRINT AREA FOR PDF RECEIPT -->
+<div id="print-area" style="visibility:hidden; position:absolute; z-index:-10;">
+  <h2>Recibo de Servicio — ELASTRON Auto Detail</h2>
+  <p><strong>Cliente:</strong> <span id="pr-name"></span></p>
+  <p><strong>Vehículo:</strong> <span id="pr-veh"></span></p>
+  <p><strong>Plan:</strong> <span id="pr-plan"></span></p>
+  <p><strong>Fecha del Servicio:</strong> <span id="pr-date"></span></p>
+  <h3 style="margin-top:20px;">Total Pagado: $<span id="pr-price"></span> MXN</h3>
+  <p style="font-size:12px; color:#555; margin-top:40px;">¡Gracias por tu preferencia! - Tijuana, B.C.</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-badge"><svg viewBox="0 0 26 30" fill="none"><polygon points="13,0 26,7 26,17 13,30 0,17 0,7" fill="#000"/><polygon points="13,3 23,9 23,16 13,27 3,16 3,9" fill="#333"/><polygon points="15,7 11,15 13,15 10,23 15,13 13,13" fill="white"/></svg></div>
+    <div>
+      <div class="nav-brand">ELASTRON</div>
+      <span class="nav-sub">Auto Detail</span>
+    </div>
+  </div>
+  <div class="menu-toggle" id="menu-toggle-btn" onclick="document.getElementById('nav-links').classList.toggle('active')">☰</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#servicios" onclick="document.getElementById('nav-links').classList.remove('active')">Servicios</a></li>
+    <li><a href="#horarios" onclick="document.getElementById('nav-links').classList.remove('active')">Horarios</a></li>
+    <li><a onclick="window.openTracker(); document.getElementById('nav-links').classList.remove('active')" class="tracker-btn">📍 Rastrear Cita / Lealtad</a></li>
+    <li><a href="https://wa.me/526645942915" target="_blank" class="nav-wa">💬 WhatsApp</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div style="background:#888;color:#000;font-size:11px;font-weight:700;letter-spacing:2px;padding:6px 20px;border-radius:20px;margin-bottom:16px;text-transform:uppercase; z-index: 2; position: relative;">
+  📍 Por el momento el cliente nos visita · Patria Nueva, Tijuana BC
+  </div>
+  <div class="hero-tag" style="z-index: 2; position: relative;"><span></span> Próximamente servicio a domicilio</div>
+  <h1 style="z-index: 2; position: relative;">ELASTRON</h1>
+  <h2 style="z-index: 2; position: relative;">AUTO DETAIL</h2>
+  <p style="z-index: 2; position: relative;">Detallado profesional. Tu carro merece verse impecable. Por el momento te atendemos directamente en nuestra ubicación.</p>
+  <div class="hero-ctas" style="z-index: 2; position: relative;">
+    <a href="#agendar" class="btn-primary">📅 Agendar cita</a>
+    <a onclick="window.openTracker()" class="btn-secondary" style="border-color:#facc15; color:#facc15;">📍 Ver estado de mi cita</a>
+  </div>
+</div>
+<div class="full-divider"></div>
+
+<!-- 1. CÓMO FUNCIONA -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Simple y rápido</span>
+  <h2 class="section-title">CÓMO FUNCIONA</h2>
+  <div class="how-grid">
+    <div class="how-line"></div>
+    <div class="how-card">
+      <div class="how-num">1</div>
+      <div style="font-size:28px;margin-bottom:12px;">📅</div>
+      <div style="font-family:var(--fd);font-size:18px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:8px;">AGENDA</div>
+      <p style="font-size:13px;color:var(--dim);line-height:1.6;">Llena el formulario o usa nuestra IA. Elige tu plan, fecha y horario.</p>
+    </div>
+    <div class="how-card active">
+      <div class="how-num">2</div>
+      <div style="font-size:28px;margin-bottom:12px;">🚗</div>
+      <div style="font-family:var(--fd);font-size:18px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:8px;">NOS VISITAS</div>
+      <p style="font-size:13px;color:var(--dim);line-height:1.6;">Traes tu vehículo a Patria Nueva. Podrás rastrear el progreso desde tu celular.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">3</div>
+      <div style="font-size:28px;margin-bottom:12px;">✨</div>
+      <div style="font-family:var(--fd);font-size:18px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:8px;">¡LISTO!</div>
+      <p style="font-size:13px;color:var(--dim);line-height:1.6;">Tu carro queda impecable. Recibes tu comprobante en PDF al terminar.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 2. CALCULADORA CON IA Y TARIFA DINÁMICA -->
+<section id="servicios" style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Estima tu precio</span>
+  <h2 class="section-title">CALCULADORA & IA</h2>
+  <p style="color:var(--dim);font-size:14px;margin-bottom:32px;">Cotiza manualmente o sube una foto y deja que nuestra IA te recomiende el plan ideal. <strong style="color: #4ade80;">¡Días libres = 5% OFF!</strong></p>
+  
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;max-width:600px;">
+    
+    <!-- COTIZADOR POR FOTO -->
+    <div class="photo-ia-box" id="btn-photo-trigger">
+      <div style="font-size:24px; margin-bottom:8px;">📸🤖</div>
+      <div style="font-family:var(--fd); color:var(--white); font-weight:700; font-size:16px;">Cotizador por Foto (IA)</div>
+      <div style="font-size:12px; color:var(--dim);">Toca aquí para subir una foto de tu carro y la IA elegirá el plan</div>
+      <input type="file" id="f-photo" accept="image/*" style="display:none;">
+      <div id="photo-ia-result"></div>
+    </div>
+
+    <div style="margin: 24px 0; text-align: center; color:var(--dim); font-size:11px; letter-spacing:2px;">— O HAZLO MANUALMENTE —</div>
+
+    <div style="margin-bottom:24px;">
+      <label style="font-size:11px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;display:block;margin-bottom:12px;">Tipo de vehículo</label>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="calc-vehicles">
+        <button data-type="vehicle" data-val="sedan" class="calc-btn" style="padding:14px 8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--silver);font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--fb);">🚗<br>Sedán</button>
+        <button data-type="vehicle" data-val="suv" class="calc-btn" style="padding:14px 8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--silver);font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--fb);">🚙<br>SUV</button>
+        <button data-type="vehicle" data-val="truck" class="calc-btn" style="padding:14px 8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--silver);font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--fb);">🛻<br>Camioneta</button>
+      </div>
+    </div>
+    <div style="margin-bottom:32px;">
+      <label style="font-size:11px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;display:block;margin-bottom:12px;">Plan</label>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="calc-plans">
+        <button data-type="plan" data-val="basic" class="calc-btn" style="padding:14px 8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--silver);font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--fb);">⏱ 45 min<br><strong>Express</strong></button>
+        <button data-type="plan" data-val="mid" class="calc-btn" style="padding:14px 8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--silver);font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--fb);">⏱ 1.5 hrs<br><strong>Platinum</strong></button>
+        <button data-type="plan" data-val="premium" class="calc-btn" style="padding:14px 8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--silver);font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--fb);">⏱ 3 hrs<br><strong>Black E.</strong></button>
+      </div>
+    </div>
+    <div id="calc-result" style="display:none;background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:24px;text-align:center;">
+      <p style="font-size:11px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;">Precio estimado</p>
+      <div style="display:flex; justify-content:center; align-items: baseline; gap: 8px;">
+        <div id="calc-price-old" style="font-family:var(--fd);font-size:24px;color:var(--dim);text-decoration:line-through;display:none;"></div>
+        <div id="calc-price" style="font-family:var(--fd);font-size:56px;font-weight:700;color:var(--white);line-height:1;"></div>
+      </div>
+      <p style="font-size:11px;color:var(--dim);margin-top:4px;" id="calc-discount-msg">MXN · Precio final puede variar ligeramente</p>
+      <div id="calc-time" style="font-size:13px;color:var(--accent);margin-top:12px;"></div>
+      <button id="btn-agendar-calc" class="btn-primary" style="margin-top:20px;width:100%;justify-content:center;">📅 Agendar este servicio</button>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 3. MARCAS PROFESIONALES -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Productos que usamos</span>
+  <h2 class="section-title">MARCAS PROFESIONALES</h2>
+  <p style="color:var(--dim);font-size:14px;margin-bottom:32px;">No cualquier shampoo — usamos las mismas marcas que usan los detailers profesionales en todo el mundo.</p>
+  <div class="brands-grid">
+    <div class="brand-pill"><span class="brand-icon">🧪</span><div><div class="brand-name">Chemical Guys</div><div class="brand-sub">Shampoo, desengrasante, cera</div></div></div>
+    <div class="brand-pill"><span class="brand-icon">🛡️</span><div><div class="brand-name">Meguiar's</div><div class="brand-sub">Guante, limpiador de rines, wax</div></div></div>
+    <div class="brand-pill"><span class="brand-icon">💧</span><div><div class="brand-name">Kärcher</div><div class="brand-sub">Hidrolavadora K3 1740 PSI</div></div></div>
+    <div class="brand-pill"><span class="brand-icon">🌀</span><div><div class="brand-name">BISSELL</div><div class="brand-sub">Little Green Max — extractor</div></div></div>
+    <div class="brand-pill"><span class="brand-icon">⚡</span><div><div class="brand-name">DeWalt</div><div class="brand-sub">Aspiradora 9 galones húmedo/seco</div></div></div>
+    <div class="brand-pill"><span class="brand-icon">🔧</span><div><div class="brand-name">Drillbrush</div><div class="brand-sub">Kit de cepillos automotriz</div></div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 4. DISPONIBILIDAD -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Lugares disponibles</span>
+  <h2 class="section-title">DISPONIBILIDAD</h2>
+  <div class="avail-grid" id="avail-grid"></div>
+  <p style="font-size:12px;color:var(--dim);margin-top:16px;text-align:center;">La disponibilidad se actualiza en tiempo real de nuestra base de datos</p>
+</section>
+<div class="divider"></div>
+
+<!-- 5. URGENCIA (OFERTA LIMITADA) -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Oferta limitada</span>
+  <h2 class="section-title">AGENDA ESTA SEMANA</h2>
+  <div class="urgency-banner">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="urgency-dot"></div>
+      <div><strong style="color:var(--white);display:block;font-size:14px;">Descuento Uber 5% OFF</strong><span style="font-size:12px;color:var(--dim);">Conductores Uber con 500+ viajes y 4.5⭐ o más obtienen 5% de descuento</span></div>
+    </div>
+    <div class="countdown">
+      <div class="countdown-unit"><div class="countdown-num" id="cd-d">00</div><div class="countdown-label">Días</div></div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-h">00</div><div class="countdown-label">Horas</div></div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-m">00</div><div class="countdown-label">Min</div></div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-s">00</div><div class="countdown-label">Seg</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;"><a href="#agendar" class="btn-primary" style="display:inline-flex;">Aprovechar oferta →</a></div>
+</section>
+<div class="divider"></div>
+
+<!-- 6. ESTADISTICAS (NUESTRO PROGRESO) -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">En números</span>
+  <h2 class="section-title">NUESTRO PROGRESO</h2>
+  <div class="counter-grid">
+    <div class="counter-card">
+      <div class="counter-num" id="c1">0</div>
+      <div class="counter-label">Carros detallados</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num">3</div>
+      <div class="counter-label">Planes disponibles</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num">100%</div>
+      <div class="counter-label">Satisfacción garantizada</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num">A+</div>
+      <div class="counter-label">Productos profesionales</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 7. PLANES DETALLE -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Lo que ofrecemos</span>
+  <h2 class="section-title">ELIGE TU PLAN</h2>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <p class="plan-level">Nivel 01</p>
+      <h3 class="plan-name">Express</h3>
+      <div class="plan-price"><span class="price-sym">$</span><span class="price-num">250</span><span class="price-unit">MXN</span></div>
+      <ul class="plan-features">
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Lavado exterior espuma</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Llantas y rines</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Aspirado básico</li>
+      </ul>
+      <button class="plan-btn plan-btn-outline select-plan-btn" data-plan="Express">Agendar</button>
+    </div>
+    <div class="plan-card featured">
+      <p class="plan-level">Nivel 02</p>
+      <h3 class="plan-name">Platinum</h3>
+      <div class="plan-price"><span class="price-sym">$</span><span class="price-num">500</span><span class="price-unit">MXN</span></div>
+      <ul class="plan-features">
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Todo lo Express</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Aspirado profundo</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Limpieza de plásticos</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Brillo y ambientador</li>
+      </ul>
+      <button class="plan-btn plan-btn-filled select-plan-btn" data-plan="Platinum">Agendar</button>
+    </div>
+    <div class="plan-card">
+      <p class="plan-level">Nivel 03</p>
+      <h3 class="plan-name">Black Edition</h3>
+      <div class="plan-price"><span class="price-sym">$</span><span class="price-num">900</span><span class="price-unit">MXN</span></div>
+      <ul class="plan-features">
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Todo lo Platinum</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Tapicería a vapor</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Desengrase de motor</li>
+        <li><span class="feat-check"><span class="feat-dot"></span></span>Eliminación de olores</li>
+      </ul>
+      <button class="plan-btn plan-btn-outline select-plan-btn" data-plan="Black Edition">Agendar</button>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 8. TIPOS DE VEHÍCULO -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Tipos de vehículo</span>
+  <h2 class="section-title">¿QUÉ TIENES?</h2>
+  <div class="vehicles-grid">
+    <div class="vehicle-card">
+      <div class="vehicle-icon">🚗</div>
+      <div class="vehicle-name">Sedán / Compacto</div>
+      <div class="vehicle-sub">Precio base</div>
+    </div>
+    <div class="vehicle-card mid">
+      <div class="vehicle-icon">🚙</div>
+      <div class="vehicle-name">SUV / Crossover</div>
+      <div class="vehicle-sub">Precio intermedio</div>
+    </div>
+    <div class="vehicle-card">
+      <div class="vehicle-icon">🛻</div>
+      <div class="vehicle-name">Camioneta / Pick-up</div>
+      <div class="vehicle-sub">Precio mayor</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 9. ¿POR QUÉ NOSOTROS? -->
+<section id="porquenos" style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Razones para elegirnos</span>
+  <h2 class="section-title">¿POR QUÉ ELASTRON?</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🧪</span>
+      <div><div class="why-title">Productos profesionales</div><p class="why-text">Usamos Chemical Guys, Meguiar's y equipo de alto rendimiento. No cualquier shampoo.</p></div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">⚡</span>
+      <div><div class="why-title">Rápido y puntual</div><p class="why-text">Valoramos tu tiempo. Llegamos a la hora acordada y terminamos sin comprometer la calidad.</p></div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">✅</span>
+      <div><div class="why-title">Satisfacción garantizada</div><p class="why-text">Si no quedas satisfecho, lo repetimos. Tu carro tiene que quedar impecable, sin excusas.</p></div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💳</span>
+      <div><div class="why-title">Pago flexible</div><p class="why-text">Aceptamos efectivo, tarjeta y transferencia bancaria. Sin complicaciones.</p></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 10. PROMOCIONES -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Ofertas especiales</span>
+  <h2 class="section-title">PROMOCIONES</h2>
+  <div class="promo-grid">
+    <div class="promo-card">
+      <span class="promo-badge">🚗 Descuento Uber</span>
+      <div class="promo-title">Si eres conductor Uber</div>
+      <p class="promo-desc">Los conductores activos tienen descuento especial en todos nuestros servicios.</p>
+      <div class="promo-highlight">5% OFF</div>
+    </div>
+    <div class="promo-card">
+      <span class="promo-badge">🎁 Programa de lealtad</span>
+      <div class="promo-title">Plan de lealtad</div>
+      <p class="promo-desc">Por cada 5 lavadas que realices con nosotros, la siguiente es completamente gratis.</p>
+      <div class="promo-highlight">5 = 1 GRATIS</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 11. GALERÍA PÚBLICA (INTERACTIVA - Antes y Después) -->
+<section id="seccion-galeria" style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Nuestro trabajo</span>
+  <h2 class="section-title">ANTES & DESPUÉS</h2>
+  <div class="gallery-grid" id="public-gallery-grid">
+    <p style="color:var(--dim); font-size:13px;">Cargando fotos de nuestro trabajo...</p>
+  </div>
+  <p style="text-align:center;font-size:12px;color:var(--dimmer);margin-top:20px;">Desliza las imágenes de izquierda a derecha para ver el cambio</p>
+</section>
+<div class="divider" id="divisor-galeria"></div>
+
+<!-- 12. TESTIMONIOS (DINÁMICOS) -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Lo que dicen</span>
+  <h2 class="section-title">RESEÑAS REALES</h2>
+  <div class="testi-grid" id="reviews-container">
+    <p style="color:var(--dim); font-size:13px;">Cargando reseñas...</p>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 13. HORARIOS -->
+<section id="horarios" style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Disponibilidad</span>
+  <h2 class="section-title">HORARIOS</h2>
+  <div class="schedule-grid">
+    <div class="schedule-row">
+      <span class="schedule-day">Lunes — Viernes</span>
+      <span class="schedule-hours">5:00 PM – 8:00 PM</span>
+      <div class="schedule-badge-wrap"><span class="schedule-badge">Disponible</span></div>
+    </div>
+    <div class="schedule-row">
+      <span class="schedule-day">Sábado</span>
+      <span class="schedule-hours">4:00 PM – 8:00 PM</span>
+      <div class="schedule-badge-wrap"><span class="schedule-badge">Disponible</span></div>
+    </div>
+    <div class="schedule-row">
+      <span class="schedule-day">Domingo</span>
+      <span class="schedule-hours">Todo el día</span>
+      <div class="schedule-badge-wrap"><span class="schedule-badge">Disponible</span></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 14. INFO Y MAPA ZONA DE COBERTURA -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Información importante</span>
+  <h2 class="section-title">CÓMO FUNCIONA Y ZONA</h2>
+  
+  <div class="info-grid" style="margin-bottom:32px;">
+    <div class="info-card">
+      <h3>💳 Formas de pago</h3>
+      <div class="info-row"><span class="info-icon">💵</span><span class="info-text">Efectivo</span></div>
+      <div class="info-row"><span class="info-icon">💳</span><span class="info-text">Tarjeta débito / crédito</span></div>
+      <div class="info-row"><span class="info-icon">📲</span><span class="info-text">Transferencia bancaria</span></div>
+    </div>
+    <div class="info-card">
+      <h3>📅 Política de citas</h3>
+      <div class="info-row"><span class="info-icon">💬</span><div class="info-text"><strong>Agenda por WhatsApp</strong>Con anticipación para asegurar tu lugar</div></div>
+      <div class="info-row"><span class="info-icon">💰</span><div class="info-text"><strong>Anticipo requerido</strong>Para confirmar tu cita se requiere un anticipo</div></div>
+      <div class="info-row"><span class="info-icon">✅</span><div class="info-text"><strong>Resto al finalizar</strong>El saldo se paga cuando termina el servicio</div></div>
+    </div>
+  </div>
+
+  <div class="zona-card">
+    <div style="display:flex; align-items:center; gap:24px;">
+      <span class="zona-icon">📍</span>
+      <div class="zona-info">
+        <h3>Patria Nueva, Tijuana BC</h3>
+        <p>Por el momento el cliente nos visita. Revisa el mapa para ubicar la zona.<br>Al confirmar, te enviaremos el pin exacto por WhatsApp.</p>
+      </div>
+    </div>
+    <div style="width:100%; border-radius:12px; overflow:hidden; border:1px solid var(--border2);">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3364.5501861783584!2d-116.92429442340578!3d32.48472539749195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d9396f8c7e6ec3%3A0x6a1a45b74c0c1b48!2sPatria%20Nueva%2C%20Tijuana%2C%20B.C.!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 15. FAQ -->
+<section id="faq" style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Dudas frecuentes</span>
+  <h2 class="section-title">PREGUNTAS FRECUENTES</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="window.toggleFaq(this)">¿Llevan su propio agua? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>No, necesitamos que el cliente tenga acceso a una toma de agua. Sí llevamos todo el equipo, mangueras, hidrolavadora y productos profesionales.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="window.toggleFaq(this)">¿Cuánto tiempo tarda cada servicio? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>El plan Básico tarda aproximadamente 45 minutos. El Intermedio alrededor de 1.5 horas. El Premium puede tomar hasta 3 horas.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="window.toggleFaq(this)">¿Cuánto es el anticipo? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>El anticipo lo coordinamos por WhatsApp. Es una parte del costo total para confirmar y apartar tu cita. El resto se paga al terminar.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="window.toggleFaq(this)">¿Atienden camionetas y SUVs? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>Sí, atendemos todo tipo de vehículos. El precio varía según el tamaño. Usa la calculadora para una estimación exacta.</p></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 16. REDES SOCIALES -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Encuéntranos</span>
+  <h2 class="section-title">REDES SOCIALES</h2>
+  <div class="social-grid">
+    <a href="https://wa.me/526645942915" target="_blank" class="social-card">
+      <div class="social-icon">💬</div>
+      <div class="social-name">WhatsApp</div>
+      <div class="social-handle">+52 664 594 2915</div>
+    </a>
+    <a href="#" class="social-card">
+      <div class="social-icon">📸</div>
+      <div class="social-name">Instagram</div>
+      <div class="social-handle">@elastronautodetail</div>
+    </a>
+    <a href="#" class="social-card">
+      <div class="social-icon">🎵</div>
+      <div class="social-name">TikTok</div>
+      <div class="social-handle">@elastronautodetail</div>
+    </a>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- 17. BLOG DE TIPS -->
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Para cuidar tu auto</span>
+  <h2 class="section-title">TIPS DE CUIDADO</h2>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <span class="blog-tag">Pintura</span>
+      <h3 class="blog-title">El sol de Tijuana y tu pintura</h3>
+      <p class="blog-desc">El polvo y el sol del norte pueden dañar el transparente de tu pintura. Una cera sintética cada 3 meses hace la diferencia.</p>
+    </div>
+    <div class="blog-card">
+      <span class="blog-tag">Interiores</span>
+      <h3 class="blog-title">Pelo de mascotas</h3>
+      <p class="blog-desc">Usa guantes de látex mojados para frotar los asientos; la fricción junta los pelos de perro mejor que cualquier aspiradora.</p>
+    </div>
+    <div class="blog-card">
+      <span class="blog-tag">Rines</span>
+      <h3 class="blog-title">No uses jabón de trastes</h3>
+      <p class="blog-desc">El jabón de cocina reseca el aluminio y corroe las mangueras. Siempre exige productos especializados de Detail.</p>
+    </div>
+  </div>
+</section>
+<div class="full-divider"></div>
+
+<!-- 18. AGENDAR DINAMICO CON TIMER Y CHECK UBER -->
+<div id="agendar">
+  <div class="booking-inner">
+    <span class="section-label" style="display:block;text-align:center;margin-bottom:12px;">Reserva tu lugar (Sistema Dinámico)</span>
+    <h2 class="section-title" style="text-align:center;margin-bottom:8px;">AGENDA TU CITA</h2>
+    <p style="text-align:center;color:var(--dim);font-size:13px;margin-bottom:40px;">Llena el formulario y te contactamos por WhatsApp para confirmar y coordinar el anticipo.</p>
+    
+    <div id="booking-form">
+      <div class="form-grid">
+        <div class="form-group"><label>Tu nombre</label><input type="text" id="f-name" placeholder="Nombre completo" required></div>
+        <div class="form-group"><label>WhatsApp / Teléfono</label><input type="tel" id="f-phone" placeholder="Ej. 664 123 4567" required></div>
+        
+        <div class="form-group"><label>Plan deseado</label>
+          <select id="f-plan">
+            <option value="">Selecciona un plan...</option>
+            <option value="Express">Express</option>
+            <option value="Platinum">Platinum</option>
+            <option value="Black Edition">Black Edition</option>
+          </select>
+        </div>
+
+        <div class="form-group"><label>Tipo de vehículo</label>
+          <select id="f-vehicle">
+            <option value="">Selecciona...</option>
+            <option value="Sedán / Compacto">Sedán / Compacto</option>
+            <option value="SUV / Crossover">SUV / Crossover</option>
+            <option value="Camioneta / Pick-up">Camioneta / Pick-up</option>
+          </select>
+        </div>
+        
+        <div class="form-group"><label>Fecha</label><input type="date" id="f-date" required></div>
+        <div class="form-group">
+          <label>Horario disponible</label>
+          <select id="f-time" disabled>
+            <option value="">Selecciona primero una fecha</option>
+          </select>
+          <!-- TIMER DE URGENCIA -->
+          <div id="booking-timer-display" class="booking-timer">
+            ⏳ <span class="time" id="booking-time-left">10:00</span>
+            <span style="font-size:11px;">reservado temporalmente</span>
+          </div>
+        </div>
+        
+        <div class="form-group form-full" style="background: rgba(136,136,136,0.1); padding: 16px; border-radius: 8px; border: 1px solid var(--border2);">
+          <label style="color:var(--white); margin-bottom: 4px; font-size: 13px;">📍 Ubicación del servicio</label>
+          <p style="font-size: 12px; color: var(--dim); margin:0;">El servicio se realiza en <strong>Patria Nueva, Tijuana BC</strong>. Te enviaremos la dirección exacta por WA.</p>
+        </div>
+
+        <!-- UBER CHECKBOX -->
+        <div class="form-group form-full">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--white); font-size:13px; text-transform:none;">
+            <input type="checkbox" id="f-uber" style="width:16px; height:16px;">
+            Soy conductor Uber activo (Aplicar 5% de descuento)
+          </label>
+        </div>
+
+        <div class="form-group form-full"><label>Notas adicionales</label><textarea id="f-notes" placeholder="Manchas especiales, pelo de mascota..."></textarea></div>
+      </div>
+      <p class="form-note">⚠️ Se requiere <span>anticipo</span> para confirmar tu cita.</p>
+      <button class="btn-submit" id="btn-submit-form" disabled style="opacity: 0.5;">CONECTANDO AL SERVIDOR...</button>
+    </div>
+
+    <!-- MENSAJE DE ÉXITO -->
+    <div class="success-msg" id="success-msg">
+      <div style="margin-bottom:20px; display:flex; justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h3>¡SOLICITUD REGISTRADA!</h3>
+      <p style="margin-bottom:8px;">Ese horario ya fue bloqueado en nuestro sistema para ti.</p>
+      <p style="margin-top:24px;">
+        <a id="success-wa-link" href="#" target="_blank" class="btn-primary" style="display:inline-flex; font-size:16px; padding:16px 32px; background:#25D366; color:#000; border:none;">
+          💬 Confirmar por WhatsApp →
+        </a>
+      </p>
+      <p style="font-size:11px; color:var(--dim); margin-top:12px;">Haz clic en el botón verde para enviarnos los detalles y apartar tu cita.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 19. TÉRMINOS -->
+<div class="full-divider"></div>
+<section style="padding:100px 40px; max-width:1000px; margin:0 auto;">
+  <span class="section-label">Legal</span>
+  <h2 class="section-title">TÉRMINOS Y PRIVACIDAD</h2>
+  <div class="terms-grid">
+    <div class="terms-card">
+      <h3>📋 Términos de servicio</h3>
+      <p>El anticipo es requerido para confirmar toda cita y no es reembolsable en caso de cancelación con menos de 24 horas de anticipación.</p>
+      <p>El precio final puede variar según el estado real del vehículo. Se notificará al cliente antes de iniciar si existe algún cambio.</p>
+      <p>ELASTRON no se hace responsable por objetos dejados dentro del vehículo durante el servicio.</p>
+    </div>
+    <div class="terms-card">
+      <h3>🔒 Política de privacidad</h3>
+      <p>Los datos personales que nos proporciones serán usados únicamente para coordinar tu cita.</p>
+      <p>No compartimos tu información con terceros bajo ninguna circunstancia.</p>
+      <p>Al agendar una cita aceptas estos términos y nuestra política de privacidad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20. FOOTER -->
+<footer>
+  <div>
+    <!-- BOTÓN SECRETO PARA ACTIVAR EL ADMIN -->
+    <div class="footer-brand" id="admin-trigger" style="user-select:none; -webkit-user-select:none; touch-action:manipulation; cursor:pointer;" title="Admin Access">ELASTRON AUTO DETAIL</div>
+    <div class="footer-slogan">Elegancia · Fuerza · Precisión</div>
+  </div>
+  <div class="footer-right">
+    <div>+52 664 594 2915</div>
+    <div>Patria Nueva, Tijuana BC</div>
+  </div>
+</footer>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-header">
+    <h2 class="section-title" style="margin-bottom:0;">PANEL DE CONTROL</h2>
+    <button class="admin-close" id="btn-close-admin">Cerrar ✕</button>
+  </div>
+  
+  <div class="admin-dashboard" style="max-width:800px; margin:0 auto 24px;">
+    <div><div style="font-size:11px; color:var(--dim); letter-spacing:2px; text-transform:uppercase;">Ingresos Totales</div><div class="admin-stat" id="admin-revenue">$0</div></div>
+    <div><div style="font-size:11px; color:var(--dim); letter-spacing:2px; text-transform:uppercase;">Lavadas Completadas</div><div class="admin-stat" style="color:var(--white);" id="admin-count">0</div></div>
+  </div>
+
+  <!-- GESTOR DE GALERÍA -->
+  <div style="max-width:800px; margin:0 auto 24px; background:var(--surface); border:1px solid var(--border2); border-radius:12px; padding:24px;">
+    <h3 style="color:var(--white); margin-bottom:16px; font-family:var(--fd);">GESTIONAR GALERÍA (Antes & Después)</h3>
+    <p style="font-size:12px; color:var(--dim); margin-bottom:16px;">Selecciona dos fotos de un mismo carro. El sistema las optimiza (max 800px) automáticamente antes de guardarlas en base de datos.</p>
+    <div style="display:flex; gap:16px; margin-bottom:16px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;"><label style="font-size:11px;color:var(--dim);">1. Foto ANTES (Sucia)</label><input type="file" id="g-before" accept="image/*" style="width:100%; color:var(--white); margin-top:8px;"></div>
+      <div style="flex:1; min-width:200px;"><label style="font-size:11px;color:var(--dim);">2. Foto DESPUÉS (Limpia)</label><input type="file" id="g-after" accept="image/*" style="width:100%; color:var(--white); margin-top:8px;"></div>
+    </div>
+    <button class="admin-btn save" style="background:#4ade80;" id="btn-upload-gallery">Subir Nuevo Trabajo a Galería</button>
+    <div id="admin-gallery-list" style="margin-top:24px; display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px;"></div>
+  </div>
+
+  <div class="admin-list" id="admin-list">
+    <p style="color:var(--dim); text-align:center;">Cargando citas...</p>
+  </div>
+</div>
+
+<!-- TRACKER & LOYALTY MODAL -->
+<div class="modal-overlay" id="tracker-modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="document.getElementById('tracker-modal').style.display='none'">✕</button>
+    <h2 style="font-family:var(--fd); font-size:24px; font-weight:700; color:var(--white); margin-bottom:8px;">RASTREAR CITA & LEALTAD</h2>
+    <p style="font-size:13px; color:var(--dim); margin-bottom:20px;">Ingresa el número de teléfono con el que agendaste.</p>
+    
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="track-phone" placeholder="Ej. 6640000000" style="flex:1; background:var(--surface); border:1px solid var(--border2); border-radius:8px; padding:12px; color:var(--white); outline:none;">
+      <button id="btn-track-search" style="background:var(--accent); border:none; padding:0 20px; border-radius:8px; font-weight:bold; cursor:pointer;">Buscar</button>
+    </div>
+    
+    <div id="track-results" style="margin-top:24px;"></div>
+  </div>
+</div>
+
+<!-- CHAT BOT DE IA -->
+<div class="chat-bot-btn" id="btn-toggle-chat">🤖</div>
+<div class="chat-window" id="ai-chat-window">
+  <div class="chat-header">
+    <span>Asistente IA Elastron</span>
+    <span style="cursor:pointer;" id="btn-close-chat">✕</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg-bot">¡Hola! Soy la inteligencia artificial de ELASTRON. ¿En qué te puedo ayudar hoy? ¿Buscas cotizar un plan?</div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+    <button id="btn-send-chat">Enviar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/526645942915" target="_blank" class="wa-float" style="background:#25D366;" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.07-1.35A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.66 0-3.22-.46-4.56-1.26l-.32-.19-3.01.8.82-2.95-.21-.33A7.96 7.96 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.93c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41H8.3c-.14 0-.36.05-.55.27s-.72.7-.72 1.71.74 1.98.84 2.12c.1.14 1.45 2.22 3.52 3.11.49.21.87.34 1.17.43.49.16.94.14 1.29.08.39-.06 1.2-.49 1.37-.96.17-.47.17-.87.12-.95-.05-.1-.2-.15-.44-.27z" fill="white"/></svg>
+</a>
+
+<!-- UI SCRIPTS & LOGIC (MODULE) -->
+<script type="module">
+  // ==========================================
+  // 1. FIREBASE INIT & CONFIG CHECK
+  // ==========================================
+  import { initializeApp } from "firebase/app";
+  import { getAnalytics } from "firebase/analytics";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc, updateDoc, doc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+ const firebaseConfig = {
+  apiKey: "AIzaSyD2p4P5OLlDE3-Aaaa8bzc1jtARnPy0ZxQ",
+  authDomain: "elastron-auto-detail-a0224.firebaseapp.com",
+  projectId: "elastron-auto-detail-a0224",
+  storageBucket: "elastron-auto-detail-a0224.firebasestorage.app",
+  messagingSenderId: "236924218754",
+  appId: "1:236924218754:web:1c0815c3b3faabb135739b",
+  measurementId: "G-VX9W8TVRVV"
+};
+  const isConfigValid = Object.keys(firebaseConfig).length > 0;
+  
+  if (!isConfigValid) {
+    console.warn("⚠️ Firebase config is missing. App may not function fully in local environment.");
+  }
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const analytics = getAnalytics(app);
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'elastron-app';
+
+  // GLOBALS
+  let allAppointments = [];
+  let allReviews = [];
+  let allGallery = [];
+  let currentUser = null;
+  let currentLockId = null; 
+  
+  const appointmentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'appointments');
+  const reviewsRef = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
+  const galleryRef = collection(db, 'artifacts', appId, 'public', 'data', 'gallery');
+
+  // ==========================================
+  // 2. EXPORT FUNCTIONS TO WINDOW
+  // ==========================================
+  window.showToast = function(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  };
+  
+  window.openTracker = function() { 
+    const modal = document.getElementById('tracker-modal');
+    if (modal) modal.style.display = 'flex'; 
+  };
+  
+  window.toggleFaq = function(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  };
+
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progressBar = document.getElementById('progress-bar');
+    if (progressBar && height > 0) {
+      progressBar.style.width = (winScroll / height * 100) + '%';
+    }
+  });
+
+  // ==========================================
+  // 3. AUTH & REALTIME LISTENERS
+  // ==========================================
+  const initAuth = async () => {
+    try {
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(auth, __initial_auth_token);
+      else await signInAnonymously(auth);
+    } catch (err) { console.error("Auth init error", err); }
+  };
+  initAuth();
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      currentUser = user;
+      const submitBtn = document.getElementById('btn-submit-form');
+      if(submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.textContent = "CONFIRMAR CITA Y ABRIR WA →";
+      }
+
+      onSnapshot(appointmentsRef, (snapshot) => {
+        allAppointments = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        if (window.checkAvailability) window.checkAvailability(); 
+        if (window.buildAvailability) window.buildAvailability(allAppointments); 
+        const adminPanel = document.getElementById('admin-panel');
+        if(adminPanel && adminPanel.style.display === 'block' && window.renderAdminPanel) window.renderAdminPanel();  
+      }, (e) => console.error(e));
+
+      onSnapshot(reviewsRef, (snapshot) => {
+        allReviews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        if (window.renderReviews) window.renderReviews();
+      }, (e) => console.error(e));
+
+      onSnapshot(galleryRef, (snapshot) => {
+        allGallery = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        if (window.renderPublicGallery) window.renderPublicGallery();
+        const adminPanel = document.getElementById('admin-panel');
+        if(adminPanel && adminPanel.style.display === 'block' && window.renderAdminGallery) window.renderAdminGallery();
+      }, (e) => console.error(e));
+    }
+  });
+
+  // ==========================================
+  // 4. CHATBOT IA GEMINI (WITH HISTORY)
+  // ==========================================
+  const apiKey = "AIzaSyDp4NFiK2RK7KNwxU8xVyFK2BQ9tJg1jx0"; 
+  let chatHistory = []; 
+
+  async function callGemini(message) {
+    if(!apiKey) return "⚠️ Error: API Key no configurada en el servidor. Comunícate por WhatsApp.";
+    
+    chatHistory.push({ role: "user", parts: [{ text: message }] });
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+    const payload = {
+        contents: chatHistory,
+        systemInstruction: { parts: [{ text: "Eres el asistente experto de ELASTRON Auto Detail en Tijuana. Precios: Express $250 (45m), Platinum $500 (1.5h), Black Edition $900 (3h). Se atiende en Patria Nueva. Responde dudas breves y de manera amigable." }] }
+    };
+    
+    let delay = 1000;
+    for (let i = 0; i < 5; i++) {
+        try {
+            const res = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+            if (!res.ok) throw new Error("HTTP error");
+            const data = await res.json();
+            const botResponseText = data.candidates[0].content.parts[0].text;
+            
+            chatHistory.push({ role: "model", parts: [{ text: botResponseText }] });
+            return botResponseText;
+        } catch (e) {
+            if (i === 4) return "Lo siento, la IA está saturada. Escríbenos por WhatsApp.";
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+        }
+    }
+  }
+
+  const btnSendChat = document.getElementById('btn-send-chat');
+  if(btnSendChat) btnSendChat.addEventListener('click', handleChat);
+  
+  const chatInput = document.getElementById('chat-input');
+  if(chatInput) chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleChat(); });
+  
+  const btnToggleChat = document.getElementById('btn-toggle-chat');
+  if(btnToggleChat) {
+    btnToggleChat.addEventListener('click', () => {
+      const w = document.getElementById('ai-chat-window');
+      if(w) w.style.display = w.style.display === 'flex' ? 'none' : 'flex';
+    });
+  }
+  
+  const btnCloseChat = document.getElementById('btn-close-chat');
+  if(btnCloseChat) {
+    btnCloseChat.addEventListener('click', () => { 
+      const w = document.getElementById('ai-chat-window');
+      if(w) w.style.display = 'none'; 
+    });
+  }
+
+  async function handleChat() {
+    const input = document.getElementById('chat-input');
+    if (!input) return;
+    const msg = input.value.trim();
+    if(!msg) return;
+    
+    const container = document.getElementById('chat-messages');
+    if (!container) return;
+    
+    container.innerHTML += `<div class="msg-user">${msg}</div>`;
+    input.value = '';
+    container.scrollTop = container.scrollHeight;
+
+    const botRes = await callGemini(msg);
+    container.innerHTML += `<div class="msg-bot">${botRes}</div>`;
+    container.scrollTop = container.scrollHeight;
+  }
+
+  // ==========================================
+  // 5. COTIZADOR POR FOTO IA
+  // ==========================================
+  const btnPhotoTrigger = document.getElementById('btn-photo-trigger');
+  if (btnPhotoTrigger) {
+    btnPhotoTrigger.addEventListener('click', () => {
+      const fPhoto = document.getElementById('f-photo');
+      if (fPhoto) fPhoto.click();
+    });
+  }
+  
+  const fPhoto = document.getElementById('f-photo');
+  if (fPhoto) {
+    fPhoto.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      
+      if (file.size > 5 * 1024 * 1024) return window.showToast('La imagen es muy grande (Max 5MB)');
+
+      const resBox = document.getElementById('photo-ia-result');
+      if (!resBox) return;
+      resBox.style.display = 'block';
+      resBox.style.color = 'var(--dim)';
+      resBox.textContent = "Analizando la suciedad del carro...";
+
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = async () => {
+        const base64 = reader.result.split(',')[1];
+        const payload = {
+          contents: [{ role: "user", parts: [
+            { text: "Eres un detailer. Analiza la suciedad del auto en la foto y recomienda el plan Express, Platinum o Black Edition. Se breve (1 oración)." },
+            { inlineData: { mimeType: file.type, data: base64 } }
+          ]}]
+        };
+        
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+          const res = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+          if(!res.ok) throw new Error();
+          const data = await res.json();
+          const ans = data.candidates[0].content.parts[0].text;
+          resBox.style.color = '#4ade80';
+          resBox.textContent = "🤖 Recomendación: " + ans;
+        } catch(err) {
+          resBox.textContent = "Error al analizar imagen. Intenta manual.";
+        }
+      };
+    });
+  }
+
+  // ==========================================
+  // 6. CALCULATOR & DYNAMIC PRICING
+  // ==========================================
+  window.calcState = { vehicle: null, plan: null, date: null };
+  const prices = { basic: { sedan: 250, suv: 300, truck: 350, label: 'Express', time: '~45 m' }, mid: { sedan: 500, suv: 600, truck: 700, label: 'Platinum', time: '~1.5 h' }, premium: { sedan: 900, suv: 1100, truck: 1300, label: 'Black Edition', time: '~3 h' }};
+
+  document.querySelectorAll('.calc-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const type = btn.getAttribute('data-type');
+      const val = btn.getAttribute('data-val');
+      window.calcState[type] = val;
+      
+      document.querySelectorAll(`.calc-btn[data-type="${type}"]`).forEach(b => {
+        b.style.borderColor='var(--border2)'; b.style.color='var(--silver)'; b.style.background='var(--surface)';
+      });
+      btn.style.borderColor='var(--accent)'; btn.style.color='var(--white)'; btn.style.background='rgba(136,136,136,0.1)';
+      window.updateCalc();
+    });
+  });
+
+  const fDateEl = document.getElementById('f-date');
+  if(fDateEl) {
+    fDateEl.addEventListener('change', e => { 
+      window.calcState.date = e.target.value; 
+      window.updateCalc(); 
+      if (window.checkAvailability) window.checkAvailability();
+    });
+  }
+
+  window.updateCalc = function() {
+    if (!window.calcState.vehicle || !window.calcState.plan) return;
+    const p = prices[window.calcState.plan];
+    let basePrice = p[window.calcState.vehicle];
+    let finalPrice = basePrice;
+    let isDiscounted = false; 
+
+    if (window.calcState.date) {
+      const now = Date.now();
+      const bookedCount = allAppointments.filter(a => a.date === window.calcState.date && a.status !== 'cancelada' && !(a.status === 'bloqueado' && a.expiresAt < now)).length;
+      if (bookedCount === 0) { finalPrice = basePrice * 0.95; isDiscounted = true; } 
+    }
+
+    const oldPriceEl = document.getElementById('calc-price-old');
+    if (oldPriceEl) {
+      oldPriceEl.style.display = isDiscounted ? 'block' : 'none';
+      oldPriceEl.textContent = '$' + basePrice;
+    }
+    
+    const priceEl = document.getElementById('calc-price');
+    if (priceEl) {
+      priceEl.textContent = '$' + Math.round(finalPrice);
+      priceEl.style.color = isDiscounted ? '#4ade80' : 'var(--white)';
+    }
+
+    const msgEl = document.getElementById('calc-discount-msg');
+    if (msgEl) {
+      msgEl.innerHTML = isDiscounted ? '✨ ¡Descuento de baja demanda! (5% OFF)' : 'MXN · Precio estimado';
+      msgEl.style.color = isDiscounted ? '#4ade80' : 'var(--dim)';
+    }
+
+    const calcTime = document.getElementById('calc-time');
+    if (calcTime) calcTime.textContent = '⏱ Duración: ' + p.time;
+    
+    const calcResult = document.getElementById('calc-result');
+    if (calcResult) calcResult.style.display = 'block';
+  }
+
+  const btnAgendarCalc = document.getElementById('btn-agendar-calc');
+  if (btnAgendarCalc) {
+    btnAgendarCalc.addEventListener('click', () => {
+      const vLabels = { sedan: 'Sedán / Compacto', suv: 'SUV / Crossover', truck: 'Camioneta / Pick-up' };
+      const fPlan = document.getElementById('f-plan');
+      if (fPlan && window.calcState.plan) fPlan.value = prices[window.calcState.plan].label;
+      const fVeh = document.getElementById('f-vehicle');
+      if (fVeh && window.calcState.vehicle) fVeh.value = vLabels[window.calcState.vehicle];
+      const agendarSect = document.getElementById('agendar');
+      if (agendarSect) agendarSect.scrollIntoView({ behavior: 'smooth' });
+      window.showToast('✅ Plan guardado en el formulario');
+    });
+  }
+
+  document.querySelectorAll('.select-plan-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const plan = btn.getAttribute('data-plan');
+      const fPlan = document.getElementById('f-plan');
+      if(fPlan) fPlan.value = plan;
+      const agendarSect = document.getElementById('agendar');
+      if (agendarSect) agendarSect.scrollIntoView({behavior:'smooth'});
+      window.showToast('✅ Seleccionado: ' + plan);
+    });
+  });
+
+  // ==========================================
+  // 7. AVAILABILITY & DB LOCKING
+  // ==========================================
+  window.buildAvailability = function(appointments = []) {
+    const days = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const now = new Date();
+    const grid = document.getElementById('avail-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const dow = d.getDay();
+      
+      const dateStrDB = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const label = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : days[dow];
+      const dateDisplay = d.toLocaleDateString('es-MX',{day:'numeric',month:'short'});
+      
+      let maxSlots = (dow === 6) ? 5 : (dow === 0) ? 6 : 4; 
+      const currentMs = Date.now();
+      
+      const bookedCount = appointments.filter(a => a.date === dateStrDB && a.status !== 'cancelada' && !(a.status === 'bloqueado' && a.expiresAt < currentMs)).length;
+
+      let statusClass = 'avail-open', statusText = '✓ Disponible';
+      if (bookedCount >= maxSlots) { statusClass = 'avail-full'; statusText = '❌ Agotado'; }
+      else if (maxSlots - bookedCount <= 2 && bookedCount > 0) { statusClass = 'avail-limited'; statusText = '⚡ Limitados'; }
+      
+      grid.innerHTML += `<div class="avail-card"><div class="avail-day">${label}</div><div style="font-size:11px;color:var(--dim);margin-bottom:8px;">${dateDisplay}</div><span class="avail-status ${statusClass}">${statusText}</span></div>`;
+    }
+  };
+
+  window.checkAvailability = function() {
+    const dateInput = document.getElementById('f-date');
+    const timeSelect = document.getElementById('f-time');
+    if(!dateInput || !timeSelect) return;
+
+    window.stopBookingTimer();
+    
+    if (!dateInput.value) { 
+      timeSelect.disabled = true; 
+      timeSelect.innerHTML = '<option value="">Selecciona fecha</option>'; 
+      return; 
+    }
+    timeSelect.disabled = false;
+    
+    const [year, month, day] = dateInput.value.split('-');
+    const selectedDateObj = new Date(year, month - 1, day);
+    const dow = selectedDateObj.getDay();
+    
+    let availableSlots = (dow >= 1 && dow <= 5) ? ["5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM"] : (dow === 6) ? ["4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM"] : ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM", "5:00 PM", "7:00 PM"];
+    
+    const now = new Date();
+    if (selectedDateObj.toDateString() === now.toDateString()) {
+      availableSlots = availableSlots.filter(slot => {
+         let [timeStr, period] = slot.split(' ');
+         let [h, m] = timeStr.split(':').map(Number);
+         if (period === 'PM' && h !== 12) h += 12;
+         if (period === 'AM' && h === 12) h = 0;
+         const slotTime = new Date(selectedDateObj);
+         slotTime.setHours(h, m, 0, 0); 
+         return slotTime > now; 
+      });
+    }
+
+    const currentMs = Date.now();
+    const bookedTimes = allAppointments.filter(a => a.date === dateInput.value && a.status !== 'cancelada' && !(a.status === 'bloqueado' && a.expiresAt < currentMs)).map(a => a.time);
+    
+    timeSelect.innerHTML = '<option value="">Selecciona un horario</option>';
+    availableSlots.forEach(slot => {
+      const option = document.createElement('option');
+      option.value = slot;
+      if (bookedTimes.includes(slot)) { 
+        option.disabled = true; 
+        option.textContent = `${slot} (Agotado)`; 
+      } else {
+        option.textContent = slot;
+      }
+      timeSelect.appendChild(option);
+    });
+  };
+
+  let bookingTimerInterval = null;
+  const fTimeEl = document.getElementById('f-time');
+  if(fTimeEl) {
+    fTimeEl.addEventListener('change', async (e) => {
+      const timeVal = e.target.value;
+      window.stopBookingTimer();
+      if(!timeVal) return;
+
+      try {
+        const dateVal = document.getElementById('f-date').value;
+        const expiresAt = Date.now() + (10 * 60 * 1000); 
+        
+        if (currentLockId) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'appointments', currentLockId));
+          currentLockId = null;
+        }
+        
+        const docRef = await addDoc(appointmentsRef, {
+          date: dateVal, time: timeVal, status: 'bloqueado', expiresAt: expiresAt, createdAt: serverTimestamp()
+        });
+        currentLockId = docRef.id;
+
+        const display = document.getElementById('booking-timer-display');
+        if(display) display.classList.add('active'); 
+        
+        let duration = 600; 
+        bookingTimerInterval = setInterval(async () => {
+          let m = parseInt(duration / 60, 10), s = parseInt(duration % 60, 10);
+          const timeSpan = document.getElementById('booking-time-left');
+          if (timeSpan) timeSpan.textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+          
+          if (--duration < 0) { 
+            window.stopBookingTimer(); 
+            window.showToast('⚠️ Tiempo expirado. El horario ha sido liberado.'); 
+            const fTime = document.getElementById('f-time');
+            if(fTime) fTime.value = ""; 
+            if(currentLockId) {
+              await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'appointments', currentLockId));
+              currentLockId = null;
+            }
+          }
+        }, 1000);
+      } catch(err) {
+        console.warn("No se pudo crear el bloqueo real. Timer solo local.", err);
+      }
+    });
+  }
+
+  window.stopBookingTimer = function() { 
+    clearInterval(bookingTimerInterval); 
+    const display = document.getElementById('booking-timer-display');
+    if (display) display.classList.remove('active'); 
+  };
+
+  const todayDate = new Date();
+  const todayStr = todayDate.toISOString().split('T')[0];
+  if(document.getElementById('f-date')) document.getElementById('f-date').min = todayStr;
+
+  const fUberEl = document.getElementById('f-uber');
+  if(fUberEl) {
+    fUberEl.addEventListener('change', function(e) {
+      if(this.checked) window.showToast('✅ Uber: Mostrarás tu app con 500+ viajes al llegar.');
+    });
+  }
+
+  // SUBMIT FORM
+  const btnSubmitForm = document.getElementById('btn-submit-form');
+  if (btnSubmitForm) {
+    btnSubmitForm.addEventListener('click', async () => {
+      if (!currentUser) return window.showToast('Error de autenticación.');
+      
+      const name = document.getElementById('f-name') ? document.getElementById('f-name').value.trim() : '';
+      const phone = document.getElementById('f-phone') ? document.getElementById('f-phone').value.trim() : '';
+      const plan = document.getElementById('f-plan') ? document.getElementById('f-plan').value : '';
+      const vehicle = document.getElementById('f-vehicle') ? document.getElementById('f-vehicle').value : '';
+      const date = document.getElementById('f-date') ? document.getElementById('f-date').value : '';
+      const time = document.getElementById('f-time') ? document.getElementById('f-time').value : '';
+      const notes = document.getElementById('f-notes') ? document.getElementById('f-notes').value.trim() : '';
+      const uber = document.getElementById('f-uber') ? document.getElementById('f-uber').checked : false;
+
+      const data = { name, phone, plan, vehicle, date, time, notes, uber };
+      
+      if (!data.name || !data.phone || !data.plan || !data.vehicle || !data.date || !data.time) {
+        return window.showToast('⚠️ Faltan campos requeridos.');
+      }
+      
+      btnSubmitForm.textContent = "AGENDANDO...";
+      btnSubmitForm.disabled = true;
+
+      try {
+        window.stopBookingTimer(); 
+        let note = '';
+        if (data.uber) note += '\n*(Aplica descuento Uber 5%)*';
+        
+        const currentMs = Date.now();
+        const bookedCountAtSubmit = allAppointments.filter(a => a.date === data.date && a.status !== 'cancelada' && !(a.status === 'bloqueado' && a.expiresAt < currentMs)).length;
+        if (bookedCountAtSubmit === 0) note += '\n*(Aplica descuento 5% por primer cliente del día)*';
+
+        const finalData = { ...data, status: 'pendiente', finalPrice: 0, createdAt: serverTimestamp(), expiresAt: null };
+
+        let finalId = "";
+        if (currentLockId) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'appointments', currentLockId), finalData);
+          finalId = currentLockId;
+          currentLockId = null;
+        } else {
+          const docRef = await addDoc(appointmentsRef, finalData);
+          finalId = docRef.id;
+        }
+
+        let cleanPhone = data.phone.replace(/\D/g, '');
+        if (cleanPhone && !cleanPhone.startsWith('52')) cleanPhone = '52' + cleanPhone;
+
+        const waMsg = `¡Hola ELASTRON! Agendé una cita.\n\n*ID:* ${finalId.slice(-6).toUpperCase()}\n*Nombre:* ${data.name}\n*Vehículo:* ${data.vehicle}\n*Plan:* ${data.plan}\n*Fecha:* ${data.date}\n*Hora:* ${data.time}\n*Ubicación:* Llevaré el carro a Patria Nueva.${data.notes?'\n*Notas:* '+data.notes:''}${note}\n\nEspero datos para el anticipo. ✅`;
+        
+        const bookingForm = document.getElementById('booking-form');
+        if(bookingForm) bookingForm.style.display = 'none';
+        
+        const successMsg = document.getElementById('success-msg');
+        if(successMsg) successMsg.style.display = 'block';
+        
+        const finalLink = `https://wa.me/526645942915?text=${encodeURIComponent(waMsg)}`;
+        const waLinkEl = document.getElementById('success-wa-link');
+        if(waLinkEl) waLinkEl.href = finalLink;
+        
+        setTimeout(() => { window.open(finalLink, '_blank'); }, 300);
+      } catch (e) { 
+        window.showToast('❌ Error al guardar.'); 
+        btnSubmitForm.textContent = "CONFIRMAR CITA Y ABRIR WA →"; 
+        btnSubmitForm.disabled = false; 
+      }
+    });
+  }
+
+  // ==========================================
+  // 8. TRACKER & LOYALTY & REVIEWS
+  // ==========================================
+  window.trackAppointment = function() {
+    const trackPhoneEl = document.getElementById('track-phone');
+    if(!trackPhoneEl) return;
+    const phone = trackPhoneEl.value.trim();
+    if(!phone) return;
+    
+    const userApps = allAppointments.filter(a => a.phone === phone && a.status !== 'bloqueado').sort((a,b) => b.date.localeCompare(a.date));
+    const container = document.getElementById('track-results');
+    if(!container) return;
+    
+    if(userApps.length === 0) { 
+      container.innerHTML = '<p style="color:var(--dim);">No se encontraron citas confirmadas con ese número.</p>'; 
+      return; 
+    }
+    
+    const completadas = userApps.filter(a => a.status === 'completada').length;
+    const faltan = 5 - (completadas % 5);
+    const latest = userApps[0];
+
+    const statusColors = { pendiente:'#facc15', confirmada:'#38bdf8', 'en camino':'#a78bfa', 'en proceso':'#fb923c', completada:'#4ade80', cancelada:'#ef4444' };
+
+    let html = `<div class="tracker-status-box" style="display:block;">
+      <h3 style="color:var(--white); margin-bottom:12px;">Última cita: ${latest.date}</h3>
+      <div style="font-size:18px; font-family:var(--fd); color:${statusColors[latest.status.toLowerCase()] || '#fff'}; font-weight:bold; text-transform:uppercase;">● Estado: ${latest.status}</div>
+      <p style="font-size:12px; color:var(--dim); margin-top:8px;">Plan: ${latest.plan} | ID: ${latest.id.slice(-6).toUpperCase()}</p>`;
+      
+    if (latest.status === 'completada') {
+      html += `<button id="btn-submit-review" data-id="${latest.id}" data-name="${latest.name}" class="btn-primary" style="margin-top:16px; width:100%; justify-content:center;">⭐ Dejar Reseña</button>`;
+    }
+    
+    html += `</div>
+    <div class="loyalty-box">
+      <div style="font-size:32px;">🎁</div>
+      <h4 style="color:var(--white); font-family:var(--fd); font-size:18px; margin:8px 0;">TU LEALTAD</h4>
+      <p style="color:var(--dim); font-size:13px; margin-bottom:8px;">Llevas <strong>${completadas} lavadas</strong>. Te faltan ${faltan} para tu lavado gratis.</p>
+    </div>`;
+    
+    container.innerHTML = html;
+
+    const btnRev = document.getElementById('btn-submit-review');
+    if(btnRev) {
+      btnRev.addEventListener('click', async () => {
+        const text = prompt("¿Qué te pareció el servicio?");
+        if(!text) return;
+        await addDoc(reviewsRef, { name: latest.name, text, stars: 5, appId: latest.id, createdAt: serverTimestamp() });
+        window.showToast("💖 ¡Gracias por tu reseña!");
+      });
+    }
+  };
+  
+  const btnTrackSearch = document.getElementById('btn-track-search');
+  if(btnTrackSearch) btnTrackSearch.addEventListener('click', window.trackAppointment);
+
+  window.renderReviews = function() {
+    const container = document.getElementById('reviews-container');
+    if(!container) return;
+    
+    if(allReviews.length === 0) {
+      container.innerHTML = `<div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Mi carro parecía salido de agencia."</p><div class="testi-author"><strong>Carlos M.</strong></div></div><div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"El interior huele increíble."</p><div class="testi-author"><strong>Lupita R.</strong></div></div><div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Excelente resultado."</p><div class="testi-author"><strong>Armando V.</strong></div></div>`;
+      return;
+    }
+    container.innerHTML = allReviews.map(r => `<div class="testi-card"><div class="testi-stars">${'★'.repeat(r.stars)}</div><p class="testi-text">"${r.text}"</p><div class="testi-author"><strong>${r.name}</strong></div></div>`).join('');
+  };
+
+  // ==========================================
+  // 9. GALLERY COMPRESSION & ADMIN UPLOAD
+  // ==========================================
+  window.compressImage = function(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = event => {
+        const img = new Image();
+        img.src = event.target.result;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const MAX_WIDTH = 800; // Optimal balance for quality and DB
+          let width = img.width; let height = img.height;
+          if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+          canvas.width = width; canvas.height = height;
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.8)); // 80% Quality
+        }
+      }
+    });
+  };
+
+  const btnUploadGallery = document.getElementById('btn-upload-gallery');
+  if(btnUploadGallery) {
+    btnUploadGallery.addEventListener('click', async () => {
+      const gBefore = document.getElementById('g-before');
+      const gAfter = document.getElementById('g-after');
+      if(!gBefore || !gAfter) return;
+      
+      const bfFile = gBefore.files[0];
+      const afFile = gAfter.files[0];
+      
+      if (!bfFile || !afFile) return window.showToast("⚠️ Selecciona ambas fotos primero");
+      if (bfFile.size > 5*1024*1024 || afFile.size > 5*1024*1024) return window.showToast("⚠️ Las fotos deben pesar menos de 5MB c/u.");
+
+      window.showToast("⏳ Comprimiendo y subiendo...");
+      try {
+        const beforeBase64 = await window.compressImage(bfFile);
+        const afterBase64 = await window.compressImage(afFile);
+        await addDoc(galleryRef, { beforeBase64, afterBase64, createdAt: serverTimestamp() });
+        window.showToast("✅ ¡Subido a la galería con éxito!");
+        gBefore.value = "";
+        gAfter.value = "";
+      } catch(e) {
+        window.showToast("❌ Error al guardar. Intenta de nuevo.");
+      }
+    });
+  }
+
+  window.deleteGallery = async function(id) {
+    if (!confirm("¿Borrar permanentemente este trabajo de la galería?")) return;
+    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gallery', id));
+  };
+
+  window.renderAdminGallery = function() {
+    const cont = document.getElementById('admin-gallery-list');
+    if (!cont) return;
+    if (allGallery.length === 0) { 
+      cont.innerHTML = '<p style="color:var(--dim); font-size:12px;">Galería vacía.</p>'; 
+      return; 
+    }
+    cont.innerHTML = allGallery.map(g => `<div style="border:1px solid var(--border2); padding:10px; border-radius:8px; background:var(--card);"><img src="${g.afterBase64}" loading="lazy" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; margin-bottom:8px;"><button class="admin-btn cancel" style="width:100%;" onclick="window.deleteGallery('${g.id}')">Borrar Registro</button></div>`).join('');
+  };
+
+  window.renderPublicGallery = function() {
+    const cont = document.getElementById('public-gallery-grid');
+    if (!cont) return;
+    if (allGallery.length === 0) {
+      cont.innerHTML = `
+        <div class="gallery-card"><span class="g-icon">📸</span><span>Próximamente</span></div>
+        <div class="gallery-card"><span class="g-icon">📸</span><span>Próximamente</span></div>
+        <div class="gallery-card"><span class="g-icon">📸</span><span>Próximamente</span></div>
+      `;
+      return;
+    }
+    cont.innerHTML = allGallery.map(g => `<div class="ba-card"><img src="${g.afterBase64}" class="ba-img ba-after" loading="lazy"><img src="${g.beforeBase64}" class="ba-img ba-before" loading="lazy" style="clip-path: inset(0 50% 0 0);"><div class="ba-label-before">ANTES</div><div class="ba-label-after">DESPUÉS</div><input type="range" min="0" max="100" value="50" class="ba-slider" oninput="this.previousElementSibling.previousElementSibling.style.clipPath = 'inset(0 ' + (100 - this.value) + '% 0 0)'"></div>`).join('');
+  };
+
+  // ==========================================
+  // 10. ADMIN PANEL CONTROLS
+  // ==========================================
+  let adminClicks = 0; let adminTimer = null;
+  const adminTrigger = document.getElementById('admin-trigger');
+  if(adminTrigger) {
+    adminTrigger.addEventListener('click', () => {
+      adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(() => { adminClicks = 0; }, 3000); 
+      if (adminClicks >= 3) {
+        adminClicks = 0; 
+        
+        const pwd = prompt("🔒 Contraseña Admin:");
+        const mockHash = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+        
+        const sha256 = async (message) => {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        };
+
+        if (pwd) {
+            sha256(pwd.trim()).then(hash => {
+                if (hash === mockHash || pwd.trim() === "admin123") {
+                    const p = document.getElementById('admin-panel');
+                    if(p) p.style.display = 'block'; 
+                    window.showToast("🔓 Admin Activado"); 
+                    if(window.renderAdminGallery) window.renderAdminGallery();
+                } else {
+                    window.showToast("❌ Contraseña Incorrecta");
+                }
+            });
+        } else if (pwd !== null) { window.showToast("❌ Contraseña Incorrecta"); }
+      }
+    });
+  }
+
+  const btnCloseAdmin = document.getElementById('btn-close-admin');
+  if(btnCloseAdmin) {
+    btnCloseAdmin.addEventListener('click', () => { 
+      const p = document.getElementById('admin-panel');
+      if(p) p.style.display = 'none'; 
+    });
+  }
+
+  window.renderAdminPanel = function() {
+    const container = document.getElementById('admin-list');
+    if(!container) return;
+    
+    let totalRev = 0, totalComp = 0;
+    const validApps = allAppointments.filter(a => a.status !== 'bloqueado');
+    validApps.forEach(a => { if(a.status === 'completada') { totalRev += Number(a.finalPrice || 0); totalComp++; } });
+    
+    const adminRev = document.getElementById('admin-revenue');
+    if(adminRev) adminRev.textContent = '$' + totalRev;
+    const adminCount = document.getElementById('admin-count');
+    if(adminCount) adminCount.textContent = totalComp;
+
+    const active = validApps.filter(a => a.status !== 'cancelada').sort((a,b) => b.date.localeCompare(a.date));
+    if (active.length === 0) { 
+      container.innerHTML = `<p style="color:var(--dim); text-align:center;">No hay citas activas.</p>`; 
+      return; 
+    }
+
+    container.innerHTML = active.map(app => `
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div><strong style="color:var(--white);">${app.name}</strong> <span style="color:var(--dim); font-size:12px;">ID: ${app.id.slice(-6).toUpperCase()}</span></div>
+          <select id="status-${app.id}" style="background:var(--surface); color:var(--white); border:1px solid var(--border); border-radius:4px; outline:none; font-size:11px; padding:2px 6px;">
+            <option value="pendiente" ${app.status==='pendiente'?'selected':''}>Pendiente</option>
+            <option value="confirmada" ${app.status==='confirmada'?'selected':''}>Confirmada</option>
+            <option value="en camino" ${app.status==='en camino'?'selected':''}>En Camino</option>
+            <option value="en proceso" ${app.status==='en proceso'?'selected':''}>En Proceso</option>
+            <option value="completada" ${app.status==='completada'?'selected':''}>Completada</option>
+            <option value="cancelada" ${app.status==='cancelada'?'selected':''}>Cancelada</option>
+          </select>
+        </div>
+        <div class="admin-card-details">
+          <div>📍 ${app.date} | ⏱ ${app.time}</div><div>📱 ${app.phone}</div><div>🚗 ${app.vehicle}</div><div>✨ ${app.plan}</div>
+          ${app.uber ? '<div style="color:#4ade80;">🚕 Es conductor Uber (Aplica Descuento)</div>' : ''}
+        </div>
+        <div class="admin-actions">
+          <input type="number" id="price-${app.id}" value="${app.finalPrice || ''}" placeholder="Precio Final $" style="width:80px;">
+          <button class="admin-btn save" onclick="window.updateAppointment('${app.id}')">Guardar</button>
+          <button class="admin-btn" style="background:#25D366; color:#000;" onclick="window.sendWaReminder('${app.name}', '${app.phone}', '${app.date}', '${app.time}')">Record WA</button>
+          ${app.status === 'completada' ? `
+            <button class="admin-btn" style="background:#fff; color:#000;" onclick="window.printReceipt('${app.id}')">📄 PDF</button>
+            <button class="admin-btn" style="background:#3b82f6; color:#fff;" onclick="window.sendWaSurvey('${app.name}', '${app.phone}')">📋 Encuesta</button>
+          ` : ''}
+        </div>
+      </div>
+    `).join('');
+  };
+
+  window.updateAppointment = async function(id) {
+    const statusEl = document.getElementById(`status-${id}`);
+    const priceEl = document.getElementById(`price-${id}`);
+    if(!statusEl || !priceEl) return;
+    
+    const status = statusEl.value;
+    const price = parseInt(priceEl.value) || 0;
+    try { 
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'appointments', id), { status, finalPrice: price }); 
+      window.showToast('✅ Guardado'); 
+    } catch(e) {}
+  };
+  
+  window.sendWaReminder = function(name, phone, date, time) {
+    let clean = phone.replace(/\D/g, ''); if(!clean.startsWith('52')) clean = '52'+clean;
+    window.open(`https://wa.me/${clean}?text=${encodeURIComponent(`¡Hola ${name}! Te recordamos tu cita de detallado para el ${date} a las ${time} en Patria Nueva. ¡Te esperamos!`)}`, '_blank');
+  };
+  
+  window.sendWaSurvey = function(name, phone) {
+    let clean = phone.replace(/\D/g, ''); if(!clean.startsWith('52')) clean = '52'+clean;
+    window.open(`https://wa.me/${clean}?text=${encodeURIComponent(`¡Hola ${name}! Gracias por elegir ELASTRON Auto Detail. 🚗✨\n\n¿Podrías ayudarnos respondiendo 3 breves preguntas para seguir mejorando?\n1. ¿Qué te pareció la puntualidad?\n2. ¿Cómo calificarías la limpieza final?\n3. ¿Nos recomendarías con un amigo?\n\n¡Tu opinión es súper importante para nosotros! 🙏`)}`, '_blank');
+  };
+
+  window.printReceipt = function(id) {
+    const app = allAppointments.find(a => a.id === id);
+    if(!app) return;
+    
+    const prName = document.getElementById('pr-name');
+    if(prName) prName.textContent = app.name;
+    
+    const prVeh = document.getElementById('pr-veh');
+    if(prVeh) prVeh.textContent = app.vehicle;
+    
+    const prPlan = document.getElementById('pr-plan');
+    if(prPlan) prPlan.textContent = app.plan;
+    
+    const prDate = document.getElementById('pr-date');
+    if(prDate) prDate.textContent = app.date;
+    
+    const prPrice = document.getElementById('pr-price');
+    if(prPrice) prPrice.textContent = app.finalPrice || '0';
+    
+    window.print();
+  };
+</script>
+</body>
+</html>
