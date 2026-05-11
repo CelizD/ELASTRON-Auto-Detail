@@ -66,4 +66,20 @@ node_modules/
 .env
 
 # dataconnect generated files
+
 .dataconnect
+# Configuración con API keys — NUNCA subir al repo
+config.js
+ 
+# Firebase
+.firebase/
+firebase-debug.log
+ 
+# Node
+node_modules/
+*.log
+ 
+# OS
+.DS_Store
+Thumbs.db
+ 
